@@ -1,224 +1,162 @@
-# 🧠 Cognitive Mirror AI
-### A Multimodal AI-Powered Emotion Intelligence System
+# 🧠 Cognitive Mirror
+### Multimodal AI-Based Emotion Analysis and Facial Generation System
 
-**Cognitive Mirror AI** is an intelligent multimodal emotion analysis system designed to understand and interpret human emotions through facial expressions, speech, and text using advanced Artificial Intelligence and Deep Learning techniques.
+Cognitive Mirror is an AI-powered multimodal platform that combines Deep Learning, Computer Vision, Natural Language Processing, and Generative AI to analyze emotions from text, facial images, voice, and video.
 
-The project integrates multiple AI architectures, including Autoencoders, Variational Autoencoders, Generative Adversarial Networks, Diffusion Models, and Transformers, along with a CNN-based facial emotion recognition model.
+The project integrates multiple AI models into a unified Gradio-based interface, providing emotion analysis, facial reconstruction, emotion-based face generation, face morphing, and enhancement.
 
-It provides an interactive **Gradio dashboard** that brings the different AI capabilities together in one platform.
+## ✨ Features
 
----
+- **Text Emotion Analysis:** Detects 28 emotion categories using DistilBERT.
+- **Facial Emotion Recognition:** Recognizes seven facial expressions using ResNet18 trained on RAF-DB.
+- **Autoencoder (AE):** Facial image reconstruction and noise removal.
+- **Variational Autoencoder (VAE):** Latent-space learning and image reconstruction.
+- **GAN Face Generation:** Generates synthetic facial images using DCGAN and Conditional GAN.
+- **Face Morphing:** Transforms one face into another using facial landmarks and image blending.
+- **Face Enhancement:** Improves facial image quality using facial restoration techniques.
+- **Voice Emotion Analysis:** Detects emotions from speech using Wav2Vec2.
+- **Speech Recognition:** Converts speech into text using Whisper.
+- **Video Emotion Analysis:** Detects faces and analyzes facial expressions from video.
+- **Multimodal Integration:** Connects different AI models for combined emotion analysis.
 
-## 🚀 Key Features
+## 🧠 Models Used
 
-- **Facial Emotion Recognition:** Detects seven human emotions using a CNN trained on FER2013.
-- **Speech Emotion Analysis:** Analyzes uploaded or recorded voice input.
-- **Text Emotion Analysis:** Identifies emotional context from written text.
-- **Multilingual Support:** Supports English, Hindi, and Marathi.
-- **Autoencoder (AE):** Learns compressed representations of input data.
-- **Variational Autoencoder (VAE):** Learns probabilistic latent representations.
-- **GAN:** Supports generative learning.
-- **Diffusion Model:** Explores generative modeling through iterative denoising.
-- **Transformer:** Supports language understanding and processing.
-- **Interactive Dashboard:** Integrates available models into a Gradio-based interface.
+| Model | Purpose |
+|---|---|
+| DistilBERT | Text emotion classification |
+| CNN Autoencoder | Image reconstruction |
+| Variational Autoencoder | Latent-space learning |
+| DCGAN | Facial image generation |
+| Conditional GAN | Emotion-based face generation |
+| ResNet18 | Facial emotion recognition |
+| Wav2Vec2 | Voice emotion recognition |
+| Whisper | Speech transcription |
+| SDXL-Turbo | Experimental image generation |
 
----
+## 📊 Datasets
+
+- **RAF-DB:** Real-world facial expression dataset containing seven emotion categories.
+- **CelebA:** Facial image dataset used for GAN-based face generation.
+- **Text Emotion Data:** Used for 28-category multi-label emotion classification.
+- **Audio Samples:** Used for speech emotion analysis.
+
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **Deep Learning:** PyTorch
+- **NLP:** Hugging Face Transformers
+- **Computer Vision:** OpenCV, MediaPipe
+- **Generative AI:** GAN, DCGAN, cGAN, VAE
+- **Audio Processing:** Wav2Vec2, Whisper
+- **GUI:** Gradio
+- **Development:** Google Colab
+- **Storage:** Google Drive
 
 ## 🏗️ Project Architecture
 
 ```text
-                 COGNITIVE MIRROR AI
-                         |
-             Interactive Gradio Dashboard
-                         |
-          +--------------+--------------+
-          |              |              |
-      Facial           Speech          Text
-      Emotion          Analysis       Analysis
-          |              |              |
-       FER2013         Audio          NLP /
-         CNN          Processing    Transformer
-          |              |              |
-          +--------------+--------------+
-                         |
-                  AI MODEL LAYER
-                         |
-       +---------+-------+-------+---------+
-       |         |       |       |         |
-      AE        VAE     GAN  Diffusion Transformer
-       |         |       |       |         |
-       +---------+-------+-------+---------+
-                         |
-                  Emotion Intelligence
-                         |
-                  Results & Insights
+Cognitive Mirror
+│
+├── Transformer
+│   └── Text Emotion Analysis
+│
+├── Image Processing
+│   ├── Autoencoder
+│   ├── Variational Autoencoder
+│   └── Facial Emotion Recognition
+│
+├── GAN
+│   ├── DCGAN
+│   └── Conditional GAN
+│
+├── Face Lab
+│   ├── Emotion Face Generation
+│   ├── Face Morphing
+│   └── Face Enhancement
+│
+├── Voice Analysis
+│   ├── Wav2Vec2
+│   └── Whisper
+│
+├── Video Analysis
+│   └── Face Detection and Emotion Recognition
+│
+├── Multimodal Integration
+│   └── Model Connectors and Fusion
+│
+└── Master GUI
+    └── Gradio Interface
 ```
 
----
+## 🚀 Getting Started
 
-## 🧠 AI Models Used
+### Requirements
 
-| Model | Purpose |
-|---|---|
-| Autoencoder (AE) | Feature learning and representation |
-| Variational Autoencoder (VAE) | Probabilistic representation learning |
-| GAN | Generative modeling |
-| Diffusion Model | Iterative data generation |
-| Transformer | Language understanding and processing |
-| CNN (FER2013) | Facial emotion classification |
+- Python
+- PyTorch
+- Gradio
+- OpenCV
+- Transformers
+- NumPy
+- Pillow
+- MediaPipe
 
-### Facial Emotion Recognition
+### Installation
 
-The project uses a CNN trained on the FER2013 dataset.
-
-**Seven emotion categories:**
-
-1. Angry
-2. Disgust
-3. Fear
-4. Happy
-5. Neutral
-6. Sad
-7. Surprise
-
-**Model details:**
-- Input image size: 48 × 48 pixels
-- Input channels: 1 (grayscale)
-- Output classes: 7
-- Framework: PyTorch
-
----
-
-## 🎙️ Speech and Language Processing
-
-Cognitive Mirror AI supports speech and text-based interaction.
-
-**Supported languages:**
-- English
-- Hindi
-- Marathi
-
-**Input methods:**
-- Text input
-- Uploaded audio
-- Microphone recording (where supported by the interface)
-
-Speech and language processing components are integrated into the dashboard according to their available model functionality.
-
----
-
-## 💻 Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Deep Learning | PyTorch |
-| Machine Learning | NumPy, Pandas |
-| Computer Vision | OpenCV, Pillow |
-| NLP | Hugging Face Transformers |
-| Speech Processing | Audio processing and speech models |
-| Interface | Gradio |
-| Visualization | Matplotlib |
-| Dataset | FER2013 |
-| Development | Google Colab / Jupyter Notebook |
-
----
-
-## 📂 Project Structure
-
-```text
-cognitive-mirror-ai/
-│
-├── models/
-│   ├── ae_model.pt
-│   ├── vae_model.pt
-│   ├── gan_model.pt
-│   ├── diffusion_model.pt
-│   ├── transformer_model/
-│   └── fer2013_emotion_model.pth
-│
-├── datasets/
-│   └── FER2013/
-│
-├── configuration/
-│   ├── emotion_labels.json
-│   ├── model_info.json
-│   └── training_history.json
-│
-├── notebooks/
-│   ├── autoencoder.ipynb
-│   ├── vae.ipynb
-│   ├── gan.ipynb
-│   ├── diffusion.ipynb
-│   ├── transformer.ipynb
-│   └── emotion_cnn.ipynb
-│
-├── app.py
-├── requirements.txt
-└── README.md
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Cognitive-Mirror
+pip install -r requirements.txt
 ```
 
-*Note: This is the suggested repository structure. Adjust filenames and folders to match your actual saved files.*
+### Run the Application
 
----
-
-
-## 📊 Dataset
-
-**FER2013 (Facial Expression Recognition 2013)**
-
-The FER2013 dataset is used for training and evaluating the facial emotion recognition CNN.
-
-It contains facial images categorized into seven emotion classes.
-
-Dataset organization:
-
-```text
-FER2013/
-├── train/
-│   ├── angry/
-│   ├── disgust/
-│   ├── fear/
-│   ├── happy/
-│   ├── neutral/
-│   ├── sad/
-│   └── surprise/
-│
-└── test/
-    ├── angry/
-    ├── disgust/
-    ├── fear/
-    ├── happy/
-    ├── neutral/
-    ├── sad/
-    └── surprise/
+```bash
+python app.py
 ```
 
+Make sure the trained model checkpoints and configuration paths are available before launching the application.
+
+*Note: Replace the repository URL and application filename with the actual values used in the final GitHub repository.*
+
+## 📈 Project Highlights
+
+- Multiple deep learning architectures integrated into one platform.
+- Seven-category facial expression recognition.
+- 28-category text emotion classification.
+- Facial image reconstruction and generation.
+- Emotion-conditioned face generation.
+- Audio, video, and text-based emotion analysis.
+- Interactive graphical user interface.
+
+## 🔮 Future Scope
+
+- Improved facial generation quality.
+- More accurate emotion recognition.
+- Real-time video emotion analysis.
+- Improved multimodal fusion.
+- Better facial enhancement.
+- Downloadable analysis reports.
+- Optimized model deployment.
+
+## ⚠️ Disclaimer
+
+Cognitive Mirror is developed for educational and research purposes. Emotion predictions are model-based estimates and should not be treated as definitive judgments of a person's emotional or psychological state.
+
+## 👨‍💻 Project Information
+
+**Project:** Cognitive Mirror  
+**Domain:** Artificial Intelligence and Machine Learning  
+**Focus:** Multimodal Emotion Recognition and Generative AI  
+**Interface:** Gradio  
+**Language:** Python
+
 ---
 
-## 🎯 Project Objectives
+<img width="959" height="535" alt="Screenshot 2026-12-09 074808" src="https://github.com/user-attachments/assets/5d8c61b5-e426-404c-a023-b11e066a584d" />
 
-- Develop an AI-based multimodal emotion intelligence platform.
-- Explore different deep learning and generative AI architectures.
-- Analyze facial expressions, speech, and text.
-- Support multilingual interaction.
-- Integrate multiple trained models into a unified interface.
-- Provide an accessible and interactive emotion analysis experience.
+<img width="953" height="517" alt="Screenshot 2026-12-09 074736" src="https://github.com/user-attachments/assets/e9b76821-f31d-45b9-8655-64bb735b0a59" />
 
----
+<img width="959" height="506" alt="Screenshot 2026-12-09 074907" src="https://github.com/user-attachments/assets/01356f4e-298c-4f18-90f5-4c3f0e20fcea" />
 
-## 🔮 Future Enhancements
-
-- Real-time webcam emotion recognition.
-- Real-time audio emotion analysis.
-- Additional Indian and international languages.
-- Improved multimodal emotion fusion.
-- Personalized emotion insights.
-- Advanced visualization and analytics.
-- Model performance optimization.
-
----
-
-
----
-
+<img width="374" height="103" alt="Screenshot 2026-12-08 232617" src="https://github.com/user-attachments/assets/b089bff5-733d-40de-b167-2ba3c69cc7b2" />
